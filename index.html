@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cuadrícula configurable</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .controls {
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .cell {
+      width: 30px;
+      height: 30px;
+      background: white;
+      border: 1px solid black;
+      cursor: pointer;
+    }
+
+    .active {
+      background: black;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Cuadrícula Personalizable</h2>
+
+<div class="controls">
+  Filas: <input type="number" id="rows" value="10" min="1" max="50">
+  Columnas: <input type="number" id="cols" value="10" min="1" max="50">
+  <button onclick="crearGrid()">Crear</button>
+</div>
+
+<div id="grid" class="grid"></div>
+
+<script>
+  function crearGrid() {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+
+    const rows = document.getElementById("rows").value;
+    const cols = document.getElementById("cols").value;
+
+    grid.style.gridTemplateColumns = `repeat(${cols}, 30px)`;
+
+    for (let i = 0; i < rows * cols; i++) {
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
+
+      cell.addEventListener("click", () => {
+        cell.classList.toggle("active");
+      });
+
+      grid.appendChild(cell);
+    }
+  }
+
+  // Crear uno por defecto al cargar
+  crearGrid();
+</script>
+
+</body>
+</html>
